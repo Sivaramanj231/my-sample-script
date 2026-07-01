@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Sample test</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="">
+</head>
+
+<body>
+    <main>
+        <section class="list-section">
+            <ul class="list">
+                <li class="list-item">Item 1</li>
+                <li class="list-item">Item 2</li>
+                <li class="list-item">Item 3</li>
+            </ul>
+            <button type="button" onclick="addListItem()">Add Item</button>
+            <button type="button" onclick="removeListItem()">Remove Item</button>
+        </section>
+        <br>
+        <section class="image-section">
+            <img src="sample.jpg" alt="sample image" class="img-responsive">
+        </section>
+        <section class="text-secttion">
+            <p class="para-text">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Doloribus nisi dignissimos
+                voluptates quam dolores, voluptas quibusdam asperiores deserunt cum praesentium iure debitis amet
+                repellat explicabo consequatur, expedita aut esse eum.</p>
+        </section>
+
+    </main>
+
+    <script>
+        let listItem = document.querySelector(".list");
+        listItem.addEventListener("click", changeColor);
+        function changeColor(e) {
+            if (e.target.tagName === "LI") {
+                let listItems = listItem.querySelectorAll(".list-item");
+                listItems.forEach(item => {
+                    item.style.color = "";
+                });
+                e.target.style.color = "red";
+            }
+        }
+
+        function addListItem() {
+            let newListItem = document.createElement("li");
+            newListItem.classList.add("list-item");
+            newListItem.textContent = "Item " + (listItem.children.length + 1);
+            listItem.appendChild(newListItem);
+        }
+
+        function removeListItem() {
+            let listItems = listItem.querySelectorAll(".list-item");
+            if (listItems.length > 0) {
+                listItem.removeChild(listItems[listItems.length - 1]);
+            }
+        }
+    </script>
+</body>
+
+</html>
